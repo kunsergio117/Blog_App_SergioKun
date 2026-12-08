@@ -1,65 +1,43 @@
-# miniproject3SergioGabrielJiaweiKun
-Prototype program using Flask, SQLite and Bootstrap to create a blog web application.
-Capabilities:
-* User authentication
-* View posts from all users
-* Edit own posts
-* Search for keywords in title and body of posts
-* Modal messages for flashing error messages
+# Full-Stack Flask Blog Application
 
-### INF601 - Advanced Programming in Python
-### Sergio Gabriel Jiawei Kun
-### Mini Project 3
+A modular **Flask 3** and **SQLite** blog web application following the **Flask Application Factory** pattern, featuring session-based user authentication, post CRUD operations, full-text keyword search, media upload support, Bootstrap modal error alerts, and an automated **pytest** test suite.
 
-## Description
-## Getting Started
+---
 
-### pip install instructions
-Ensure that the following lines are run for the program to function.
-This pip installs all the required packages listed in the requirements.txt file.
-```python
+## How It Was Built & Architecture
+
+- **Application Factory (`flaskr/__init__.py`):** Configures environment settings, registers database teardown hooks, and wires modular Blueprints (`auth` and `blog`).
+- **Authentication Blueprint (`flaskr/auth.py`):** Implements user registration, salted password hashing (`werkzeug.security`), login/logout sessions, and `@login_required` route protection.
+- **Blog & Search Blueprint (`flaskr/blog.py`):** Handles post creation, ownership-checked editing/deletion, media uploads (`flaskr/media_uploads/`), and keyword search across post titles and bodies.
+- **Database Layer (`flaskr/db.py`, `flaskr/schema.sql`):** Uses Python's `sqlite3` with custom CLI initialization (`flask --app flaskr init-db`) and relational foreign-key mapping between users and posts.
+- **Frontend & Testing:** Server-rendered **Jinja2** templates styled with CSS & **Bootstrap** modal feedback, paired with unit/integration tests under `tests/` (`test_factory.py`, `test_db.py`, `test_auth.py`, `test_blog.py`).
+
+---
+
+## Tech Stack
+
+- **Backend:** Python 3.11, Flask 3.0.2, Werkzeug 3.0.1, Jinja2 3.1.3
+- **Database:** SQLite3
+- **Frontend:** HTML5, CSS3, Bootstrap
+- **Packaging & Testing:** `pyproject.toml`, `pytest`
+
+---
+
+## Running Locally
+
+```bash
+# 1. Install dependencies and package in editable mode
 pip install -r requirements.txt
-```
-
-### Dependencies
-
-* This version was developed using Python 3.11, and will run best in this version.
-
-### Installing
-* Python 3.11
-* the following installs the application onto your virtual environment
-```python
 pip install -e .
-```
 
-### Executing program
-* The first line is to initialise the sql database, and the 2nd 
-asks flask to run the program for dev purposes.
-* Remember that the first line needs to be re-run every time that changes are made to the schema.sql file.
+# 2. Initialize the SQLite database (re-run if schema.sql changes)
+flask --app flaskr init-db
 
-```python
-flask --app flaskr init-db 
+# 3. Start the Flask development server
 flask --app flaskr run
 ```
-once running, you should be able to see the web application run in:
-http://127.0.0.1:5000
-* If there is an error, please refer to the above required packages in order for the program to run smoothly.
 
-## Help
-
-## Authors
-
-Contributors names and contact info
-* Sergio Gabriel Jiawei Kun
-  * kunsergio117@outlook.com
-
-## Version History
-* 0.1
-    * Initial Release
-
-## License
-* No licencing
-## Acknowledgments
-* [Matplotlib](https://matplotlib.org/stable/tutorials/pyplot.html)
-* [Plotly](https://plotly.com/python/)
-* [Flask](https://flask.palletsprojects.com/en/3.0.x/)
+To run the test suite:
+```bash
+pytest
+```
